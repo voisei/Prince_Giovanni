@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Prince Gio ♡ 지오반니 소개</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nanum+Gothic:wght@400;700;800&family=Nunito:wght@800;900&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+  /* 모든 규칙을 .gio 안에만 적용 (다른 페이지에 붙여 넣어도 안 섞이게) */
+  .gio, .gio * { box-sizing: border-box; margin: 0; padding: 0; }
+  .gio {
+    --hot: #ff4f9a;
+    --pink: #ff86b9;
+    --soft: #ffc4dd;
+    --pale: #fff0f6;
+    --deep: #c2185b;
+    --ink: #3b2a33;
+    --mute: #8a7580;
+    --chrome: #d9d8de;
+    --chrome-dk: #8f8e99;
+    --px: "Silkscreen", "Courier New", monospace;
+    --round: "Nunito", "Arial Rounded MT Bold", "Arial Black", sans-serif;
+    --script: "Great Vibes", "Brush Script MT", cursive;
+    --body: Verdana, "Nanum Gothic", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-family: var(--body);
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    background-color: #ecebef;
+    background-image:
+      radial-gradient(#ffffff 1.2px, transparent 1.6px),
+      radial-gradient(#dcdbe2 1.2px, transparent 1.6px);
+    background-size: 18px 18px;
+    background-position: 0 0, 9px 9px;
+    padding: 10px 8px 18px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-text-size-adjust: 100%;
+  }
+  .gio img { display: block; max-width: 100%; }
+  .gio a { color: inherit; text-decoration: none; }
+  .gio .wrap { max-width: 520px; margin: 0 auto; }
+
+  /* ---------- 브라우저 창 ---------- */
+  .gio .bar {
+    display: flex; align-items: center; gap: 6px;
+    background: linear-gradient(#f4f4f6, #c9c8d0);
+    border: 1px solid var(--chrome-dk); border-radius: 9px 9px 0 0;
+    padding: 5px 8px;
+    font-family: var(--px); font-size: 10px; color: #55545e;
+  }
+  .gio .bar .url {
+    flex: 1; min-width: 0; background: #fff; border: 1px solid #a9a8b3; border-radius: 999px;
+    padding: 2px 10px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.12);
+  }
+  .gio .bar i {
+    width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; font-style: normal;
+    background: #3b3a42; color: #fff; font-size: 8px; line-height: 13px; text-align: center;
+  }
+  .gio .page {
+    background: linear-gradient(#ffffff, #f6f5f8);
+    border: 1px solid var(--chrome-dk); border-top: none; border-radius: 0 0 14px 14px;
+    padding: 12px 10px 14px;
+    box-shadow: 0 6px 18px rgba(120, 90, 110, .18);
+  }
+
+  /* ---------- 머리 ---------- */
+  .gio .top { position: relative; padding: 16px 4px 8px; }
+  .gio .folder {
+    position: absolute; top: 0; left: 0; width: 96px; height: 14px; border-radius: 8px 8px 0 0;
+    background: linear-gradient(var(--pink), var(--hot)); box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .gio .top-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px 8px; flex-wrap: wrap; }
+  .gio .side { flex-shrink: 0; }
+  .gio .logo {
+    font-family: var(--round); font-weight: 900; font-size: clamp(30px, 9.8vw, 52px); line-height: 1; letter-spacing: -1px;
+    background: linear-gradient(#ffb6d6 10%, #ff5fa6 55%, #ff86b9 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 2px rgba(255, 79, 154, .35));
+  }
+  .gio .logo-sub { font-family: var(--px); font-size: 9px; color: var(--mute); margin-top: 6px; letter-spacing: .3px; white-space: nowrap; overflow: hidden; }
+  .gio .dots { display: flex; align-items: center; gap: 4px; margin-bottom: 5px; }
+  .gio .dots b { font-family: var(--px); font-weight: 400; font-size: 8px; background: #2c2b31; color: #fff; border-radius: 999px; padding: 1px 6px; margin-right: 2px; }
+  .gio .dots span { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(0,0,0,.35); box-shadow: inset 0 1px 1px rgba(255,255,255,.8); }
+  .gio .connect {
+    display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid #cfcdd6; border-radius: 999px;
+    padding: 3px 10px 3px 4px; font-size: 10.5px; line-height: 1.25; box-shadow: 0 1px 2px rgba(0,0,0,.08);
+  }
+  .gio .connect i {
+    width: 22px; height: 22px; border-radius: 50%; background: #2c2b31; color: #fff; font-style: normal;
+    font-size: 12px; line-height: 22px; text-align: center; flex-shrink: 0;
+  }
+  .gio .connect small { display: block; font-family: var(--px); font-size: 8.5px; color: var(--mute); }
+
+  /* ---------- 흐르는 글자 ---------- */
+  .gio .ticker {
+    overflow: hidden; white-space: nowrap; margin-top: 8px; border-radius: 6px;
+    background: #2c2b31; color: #ffd1e5; font-size: 11px; padding: 4px 0;
+  }
+  .gio .ticker div { display: inline-block; padding-left: 100%; animation: gio-run 22s linear infinite; }
+  .gio .ticker b { color: #fff; font-weight: 700; margin: 0 8px; }
+  @keyframes gio-run { to { transform: translateX(-100%); } }
+
+  /* ---------- 메뉴 ---------- */
+  .gio .nav {
+    display: flex; gap: 2px; margin-top: 8px; padding: 3px;
+    background: linear-gradient(#fdfdfe, #e9e8ee); border: 1px solid #cfcdd6; border-radius: 10px;
+  }
+  .gio .nav a {
+    flex: 1; text-align: center; font-family: var(--round); font-weight: 800; font-size: 10.5px; letter-spacing: .8px;
+    color: #55545e; padding: 5px 0; border-radius: 7px;
+  }
+  .gio .nav a.on { background: linear-gradient(#ff9cc7, var(--hot)); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.55); }
+
+  /* ---------- 히어로 ---------- */
+  .gio .hero {
+    position: relative; overflow: hidden; margin-top: 8px; padding: 14px 10px 12px;
+    border: 3px solid #fff; border-radius: 18px; outline: 1px solid #e3b4c9;
+    background:
+      radial-gradient(120% 70% at 85% 0%, rgba(255,255,255,.55), transparent 60%),
+      linear-gradient(175deg, #ff7fb5 0%, #ff9ec8 55%, #ffc1dc 100%);
+  }
+  .gio .hero-top { display: flex; align-items: center; gap: 12px; }
+  .gio .portrait { position: relative; width: 44%; flex-shrink: 0; }
+  .gio .portrait img {
+    width: 100%; aspect-ratio: 9 / 10; object-fit: cover; object-position: 40% 20%;
+    filter: grayscale(1) contrast(1.15) brightness(1.2);
+    border: 3px solid #fff; border-radius: 14px; transform: rotate(-2.5deg);
+    box-shadow: 0 4px 10px rgba(160, 30, 90, .35);
+  }
+  .gio .pearl {
+    position: absolute; left: -6px; bottom: -22px; width: 86px; height: 86px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 35% 30%, #ffb3d3, #ff5fa6 70%);
+    border: 6px dotted #fff; box-shadow: 0 3px 8px rgba(160, 30, 90, .4);
+    font-family: var(--script); font-size: 27px; color: #fff; text-shadow: 0 1px 2px rgba(160, 30, 90, .6);
+    transform: rotate(-8deg);
+  }
+  .gio .hero-copy { flex: 1; min-width: 0; color: #fff; }
+  .gio .hero-copy .tag { font-family: var(--px); font-size: 9px; letter-spacing: .5px; opacity: .95; }
+  .gio .hero-copy h1 {
+    font-family: var(--body); font-weight: 800; font-size: clamp(20px, 6.4vw, 28px); line-height: 1.25; margin: 4px 0 6px;
+    text-shadow: 0 2px 0 rgba(194, 24, 91, .55);
+  }
+  .gio .hero-copy .sign { font-family: var(--script); font-size: clamp(24px, 7.5vw, 32px); line-height: 1; text-shadow: 0 1px 2px rgba(160, 30, 90, .5); }
+  .gio .hero-copy p { font-size: 11.5px; line-height: 1.5; margin-top: 6px; text-shadow: 0 1px 1px rgba(160, 30, 90, .45); }
+  .gio .spark { position: absolute; color: #fff; font-size: 14px; line-height: 1; animation: gio-twinkle 2.4s ease-in-out infinite; pointer-events: none; }
+  @keyframes gio-twinkle { 50% { opacity: .25; transform: scale(.7); } }
+
+  /* 필름 */
+  .gio .film {
+    position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    width: 106%; margin: 34px 0 0 -3%; padding: 13px 8px; background: #ff3f90;
+    transform: rotate(-2.5deg); box-shadow: 0 3px 8px rgba(160, 30, 90, .3);
+  }
+  .gio .film + .film { margin-top: 6px; transform: rotate(1.5deg); background: #ff5fa6; }
+  .gio .film::before, .gio .film::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 6px;
+    background: repeating-linear-gradient(90deg, transparent 0 5px, #fff 5px 12px, transparent 12px 17px);
+    opacity: .9;
+  }
+  .gio .film::before { top: 3.5px; }
+  .gio .film::after { bottom: 3.5px; }
+  .gio .film figure { position: relative; }
+  .gio .film img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(1) contrast(1.1) brightness(1.15); border-radius: 2px; }
+  .gio .film figcaption {
+    position: absolute; left: 0; right: 0; bottom: 2px; text-align: center;
+    font-family: var(--round); font-weight: 900; font-size: clamp(8px, 2.5vw, 11px); letter-spacing: .3px; color: #fff;
+    text-shadow: -1px -1px 0 #ff3f90, 1px -1px 0 #ff3f90, -1px 1px 0 #ff3f90, 1px 1px 0 #ff3f90, 0 2px 2px rgba(0,0,0,.35);
+  }
+  .gio .iconic {
+    text-align: right; margin-top: 10px; font-family: var(--round); font-weight: 900; font-size: clamp(20px, 6.4vw, 28px); line-height: 1;
+    color: #ff4f9a; letter-spacing: .5px;
+    text-shadow: -1.5px -1.5px 0 #ffd6e8, 1.5px -1.5px 0 #ffd6e8, -1.5px 1.5px 0 #ffd6e8, 1.5px 1.5px 0 #ffd6e8;
+  }
+
+  /* ---------- 소개 + 프로필 ---------- */
+  .gio .duo { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .gio .pinkbox {
+    flex: 1 1 170px; position: relative; border-radius: 14px; padding: 14px 13px; color: #fff;
+    background: linear-gradient(170deg, #ff7fb5, #ff5fa6); border: 3px solid #fff; outline: 1px solid #e3b4c9;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
+  }
+  .gio .pinkbox strong { display: block; font-size: 16px; font-weight: 800; line-height: 1.4; }
+  .gio .pinkbox p { margin-top: 8px; font-size: 12.5px; }
+  .gio .pinkbox .heart { position: absolute; right: 10px; bottom: 6px; font-size: 22px; filter: drop-shadow(0 2px 2px rgba(160,30,90,.4)); }
+  .gio .card {
+    flex: 1.5 1 230px; background: #fff; border: 1px solid #e3b4c9; border-radius: 14px; padding: 12px 13px;
+    box-shadow: 0 2px 6px rgba(160, 30, 90, .1);
+  }
+  .gio .card h2 { font-family: var(--round); font-weight: 900; font-size: 22px; line-height: 1; color: var(--hot); letter-spacing: .3px; }
+  .gio .card .sub { font-family: var(--px); font-size: 9px; color: var(--mute); margin-top: 4px; padding-bottom: 6px; border-bottom: 2px solid var(--hot); }
+  .gio dl { margin-top: 6px; }
+  .gio dl div { display: flex; gap: 8px; padding: 4px 0; border-bottom: 1px dotted #f0c6d8; font-size: 12.5px; }
+  .gio dl div:last-child { border-bottom: none; }
+  .gio dt { width: 38px; flex-shrink: 0; font-weight: 700; color: var(--deep); }
+  .gio dd { flex: 1; min-width: 0; }
+
+  /* ---------- 체크 줄 ---------- */
+  .gio .checks {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px 6px; margin-top: 8px; padding: 10px;
+    background: #fff; border: 1px solid #dcdbe2; border-radius: 12px;
+  }
+  .gio .chk { display: flex; gap: 7px; align-items: flex-start; font-size: 11px; line-height: 1.35; color: var(--mute); }
+  .gio .chk i {
+    width: 17px; height: 17px; flex-shrink: 0; border: 2px solid var(--hot); border-radius: 4px; background: var(--pale);
+    color: var(--deep); font-style: normal; font-weight: 700; font-size: 12px; line-height: 13px; text-align: center;
+  }
+  .gio .chk b { display: block; font-size: 12px; color: var(--ink); }
+  .gio .speaks {
+    grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
+    border-top: 1px dotted #dcdbe2; padding-top: 8px;
+  }
+  .gio .speaks span { font-family: var(--px); font-size: 9px; color: var(--deep); margin-right: 2px; }
+  .gio .speaks b {
+    min-width: 28px; padding: 5px 4px; text-align: center; border-radius: 6px; font-family: var(--round); font-weight: 900; font-size: 11px; color: #fff;
+    background: linear-gradient(#55545e, #2c2b31); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 1px 2px rgba(0,0,0,.25);
+  }
+
+  /* ---------- 작은 창들 ---------- */
+  .gio .win { margin-top: 10px; border: 1px solid #e08fb5; border-radius: 10px; background: #fff; overflow: hidden; box-shadow: 0 2px 6px rgba(160, 30, 90, .1); }
+  .gio .win-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 6px 4px 10px;
+    background: linear-gradient(#ff9cc7, var(--hot)); color: #fff; font-family: var(--px); font-size: 10.5px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .gio .win-bar span { display: flex; gap: 3px; }
+  .gio .win-bar span i {
+    width: 14px; height: 13px; border-radius: 3px; background: linear-gradient(#fff, #ffd6e8); color: var(--deep);
+    font-style: normal; font-size: 8px; line-height: 13px; text-align: center; border: 1px solid #e08fb5;
+  }
+  .gio .win-body { padding: 11px 12px 12px; }
+  .gio .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .gio .vs > div { border-radius: 8px; padding: 9px 10px; background: #f3f2f6; border: 1px solid #dcdbe2; }
+  .gio .vs > div + div { background: var(--pale); border-color: #f0c6d8; }
+  .gio .vs h3 { font-family: var(--round); font-weight: 900; font-size: 13px; letter-spacing: .5px; color: #55545e; }
+  .gio .vs > div + div h3 { color: var(--hot); }
+  .gio .vs small { display: block; font-size: 10.5px; color: var(--mute); margin-bottom: 5px; }
+  .gio ul { list-style: none; }
+  .gio .vs li, .gio .secret li { position: relative; padding: 3px 0 3px 15px; font-size: 12.5px; line-height: 1.5; }
+  .gio .vs li::before { content: "✦"; position: absolute; left: 0; top: 4px; font-size: 9px; color: #a9a8b3; }
+  .gio .vs > div + div li::before { content: "♥"; color: var(--hot); }
+  .gio .secret li { padding-left: 20px; border-bottom: 1px dotted #f0c6d8; padding-top: 5px; padding-bottom: 5px; }
+  .gio .secret li:last-child { border-bottom: none; }
+  .gio .secret li::before { content: "♥"; position: absolute; left: 2px; top: 6px; font-size: 10px; color: var(--hot); }
+  .gio .secret b { color: var(--deep); }
+  .gio .stamp {
+    display: inline-block; font-family: var(--round); font-weight: 900; font-size: 9.5px; letter-spacing: .5px; color: #e11d48;
+    border: 1.5px solid #e11d48; border-radius: 3px; padding: 0 4px; margin-left: 4px; transform: rotate(-4deg); vertical-align: 1px;
+  }
+  .gio .you p { font-size: 13px; }
+  .gio .you p + p { margin-top: 8px; }
+  .gio .you .note { font-size: 11.5px; color: var(--mute); background: var(--pale); border-left: 3px solid var(--hot); border-radius: 0 6px 6px 0; padding: 6px 9px; }
+  .gio .cast li { display: flex; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px dotted #f0c6d8; }
+  .gio .cast li:last-child { border-bottom: none; padding-bottom: 0; }
+  .gio .cast li:first-child { padding-top: 0; }
+  .gio .cast img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--hot); flex-shrink: 0; background: #fff; }
+  .gio .cast b { display: block; font-size: 13px; }
+  .gio .cast b small { font-family: var(--px); font-weight: 400; font-size: 8.5px; color: var(--hot); margin-left: 5px; }
+  .gio .cast span { display: block; font-size: 12px; color: #5d4a54; line-height: 1.5; }
+
+  /* ---------- 바닥 ---------- */
+  .gio .foot {
+    display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px;
+    background: linear-gradient(#a3a2ab, #8f8e99); border-radius: 10px; color: #fff;
+  }
+  .gio .oval {
+    flex-shrink: 0; padding: 2px 14px 4px; border-radius: 50%; background: linear-gradient(#ff9cc7, var(--hot));
+    border: 2px solid #fff; font-family: var(--script); font-size: 21px; line-height: 1.2; text-shadow: 0 1px 1px rgba(160, 30, 90, .5);
+  }
+  .gio .foot p { flex: 1; min-width: 0; background: #fff; color: var(--deep); border-radius: 6px; padding: 5px 8px; font-size: 10.5px; line-height: 1.45; }
+  .gio .badges { display: flex; justify-content: center; gap: 5px; flex-wrap: wrap; margin-top: 10px; }
+  .gio .badges span {
+    width: 74px; padding: 3px 0; text-align: center; font-family: var(--px); font-size: 8px; line-height: 1.3; color: #fff;
+    background: linear-gradient(#ff9cc7, var(--hot)); border: 2px outset #ffd6e8;
+  }
+  .gio .badges .b2 { background: linear-gradient(#55545e, #2c2b31); border-color: #b9b8c2; color: #ffd1e5; }
+  .gio .tail { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 8px; padding: 0 2px; font-family: var(--px); font-size: 9px; color: var(--mute); }
+  .gio .counter { display: inline-flex; gap: 1px; vertical-align: middle; margin-left: 4px; }
+  .gio .counter i { background: #2c2b31; color: #7CFC9A; font-style: normal; font-size: 10px; padding: 1px 3px; border-radius: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gio .ticker div { animation: none; padding-left: 8px; }
+    .gio .spark { animation: none; }
+  }
+</style>
+</head>
+<body style="margin:0">
+<div class="gio">
+<div class="wrap">
+
+  <div class="bar"><span>&lt;--&gt;</span><div class="url">www.prince-gio.com</div><i>x</i><i>+</i></div>
+
+  <div class="page">
+
+    <header class="top" id="gio-home">
+      <div class="folder"></div>
+      <div class="top-row">
+        <div class="logo">Prince Gio</div>
+        <div class="side">
+          <div class="dots"><b>Color Styles</b><span style="background:#ff4f9a"></span><span style="background:#ffc4dd"></span><span style="background:#b9b8c2"></span></div>
+          <div class="connect"><i>♥</i><div><small>connect with me!</small>@gio_ashcombe</div></div>
+        </div>
+      </div>
+      <div class="logo-sub">~*~ unofficial fan page ~*~ since 2004 ~*~</div>
+      <div class="ticker"><div>★ WELCOME 2 MY PAGE ★ <b>핑크 금지</b>★<b>우산 금지</b>★<b>디저트 금지</b>★<b>거울 3초 이상 금지</b>★<b>립밤·핸드크림 금지</b>★<b>뜨개질은 언급조차 금지</b>★ 애시컴 마초 자치위원회 ★</div></div>
+      <nav class="nav"><a class="on" href="#gio-home">HOME</a><a href="#gio-about">ABOUT</a><a href="#gio-secret">SECRET</a><a href="#gio-you">YOU</a><a href="#gio-cast">CAST</a></nav>
+    </header>
+
+    <section class="hero">
+      <span class="spark" style="top:10px;right:14px">✦</span>
+      <span class="spark" style="top:44%;left:47%;font-size:11px;animation-delay:.8s">✦</span>
+      <span class="spark" style="bottom:46px;left:12px;font-size:17px;animation-delay:1.5s">✦</span>
+      <div class="hero-top">
+        <div class="portrait">
+          <img src="https://raw.githubusercontent.com/voisei/Prince_Giovanni/main/intro/gio.webp" alt="비 오는 캠퍼스 벽에 기대선 지오반니">
+          <div class="pearl">Gianni</div>
+        </div>
+        <div class="hero-copy">
+          <div class="tag">ASHCOMBE '27</div>
+          <h1>모나코 공국<br>막내 왕자</h1>
+          <div class="sign">Giovanni</div>
+          <p>애시컴 최고의 상남자 킹카.<br>…인 척하는 중.</p>
+        </div>
+      </div>
+
+      <div class="film">
+        <figure><img src="https://raw.githubusercontent.com/voisei/Prince_Giovanni/main/intro/t-knitting.webp" alt="핑크 캐시미어 뜨개질"><figcaption>KNITTING</figcaption></figure>
+        <figure><img src="https://raw.githubusercontent.com/voisei/Prince_Giovanni/main/intro/t-poetry.webp" alt="산드로 펜나 시집"><figcaption>POESIE</figcaption></figure>
+        <figure><img src="https://raw.githubusercontent.com/voisei/Prince_Giovanni/main/intro/t-cufflink.webp" alt="사파이어 커프스단추"><figcaption>CUFFLINK</figcaption></figure>
+        <figure><img src="https://raw.githubusercontent.com/voisei/Prince_Giovanni/main/intro/t-umbrella.webp" alt="왕실 문양 우산"><figcaption>UMBRELLA</figcaption></figure>
+      </div>
+      <div class="film">
+        <figure><img src="https://raw.githubusercontent.com/voisei/Prince_Giovanni/main/intro/t-cutlery.webp" alt="휴대용 은제 커트러리"><figcaption>SILVER</figcaption></figure>
+        <figure><img src="https://raw.githubusercontent.com/voisei/Prince_Giovanni/main/intro/t-sanitizer.webp" alt="백합 향수와 손 소독제"><figcaption>LYS BLANC</figcaption></figure>
+        <figure><img src="https://raw.githubusercontent.com/voisei/Prince_Giovanni/main/intro/t-sleep-mask.webp" alt="실크 수면 안대"><figcaption>SLEEP MASK</figcaption></figure>
+        <figure><img src="https://raw.githubusercontent.com/voisei/Prince_Giovanni/main/intro/t-beauty-kit.webp" alt="립밤과 핸드크림"><figcaption>LIP BALM</figcaption></figure>
+      </div>
+      <div class="iconic">NOT MINE!!</div>
+    </section>
+
+    <div class="duo" id="gio-about">
+      <div class="pinkbox">
+        <strong>핑크만 입어도<br>낙인이 찍히는 캠퍼스.</strong>
+        <p>예쁘장한 얼굴이 콤플렉스인 왕자님은 오늘도 칼같이 다린 셔츠를 일부러 구겨 입고 등교한다.</p>
+        <span class="heart">💗</span>
+      </div>
+      <div class="card">
+        <h2>GIO FILE</h2>
+        <div class="sub">member card 01/</div>
+        <dl>
+          <div><dt>이름</dt><dd>지오반니 디 몬테로사</dd></div>
+          <div><dt>애칭</dt><dd>지오</dd></div>
+          <div><dt>생일</dt><dd>2004년 8월 11일 · 22세 · 사자자리</dd></div>
+          <div><dt>키</dt><dd>188cm</dd></div>
+          <div><dt>소속</dt><dd>애시컴 대학교 4학년 · 국제관계학</dd></div>
+          <div><dt>활동</dt><dd>펜싱 대표팀 주장 · 사브르 에이스</dd></div>
+          <div><dt>거주</dt><dd>윈스롭 칼리지 1인 스위트룸</dd></div>
+          <div><dt>MBTI</dt><dd>ESTP</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="checks">
+      <div class="chk"><i>✓</i><div><b>캠퍼스 로맨스</b>미국 초명문 애시컴</div></div>
+      <div class="chk"><i>✓</i><div><b>혐관 로코</b>티격태격 기싸움</div></div>
+      <div class="chk"><i>✓</i><div><b>블랙코미디</b>극단적 마초 규칙</div></div>
+      <div class="chk"><i>✓</i><div><b>성인물</b>19세 이상</div></div>
+      <div class="speaks"><span>SPEAKS:</span><b>FR</b><b>IT</b><b>EN</b><b>ES</b></div>
+    </div>
+
+    <section class="win">
+      <div class="win-bar">gio_vs_gio.exe<span><i>_</i><i>□</i><i>×</i></span></div>
+      <div class="win-body vs">
+        <div>
+          <h3>OUTSIDE</h3><small>캠퍼스 공식 버전</small>
+          <ul>
+            <li>거친 슬랭과 욕설의 상남자</li>
+            <li>펜싱에 미친 열혈 주장</li>
+            <li>스테이크는 포크로 찍어 뜯음</li>
+            <li>블랙커피, 생맥주, 단백질 쉐이크</li>
+          </ul>
+        </div>
+        <div>
+          <h3>INSIDE</h3><small>방문 잠근 뒤</small>
+          <ul>
+            <li>까칠하지만 근본은 다정함</li>
+            <li>펜싱엔 사실 관심 없음</li>
+            <li>몸에 밴 왕실 예절과 결벽증</li>
+            <li>투덜대면서 끝까지 챙기는 타입</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="win" id="gio-secret">
+      <div class="win-bar">top_secret.txt<span><i>_</i><i>□</i><i>×</i></span></div>
+      <div class="win-body">
+        <ul class="secret">
+          <li><b>뜨개질과 자수.</b> 밤마다 방문을 잠그고 한다.<span class="stamp">발각 시 사형</span></li>
+          <li><b>시집.</b> 산드로 펜나를 이탈리아 원어로 읽는다.</li>
+          <li><b>불면증.</b> 새벽 네 시까지 뒤척이다 쪽잠.</li>
+          <li><b>지아니.</b> 가족만 부르는 애칭. 들키면 질색한다.</li>
+          <li><b>바이섹슈얼.</b> 캠퍼스에선 철저히 숨기는 중.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="win" id="gio-you">
+      <div class="win-bar">you_saw_nothing.html<span><i>_</i><i>□</i><i>×</i></span></div>
+      <div class="win-body you">
+        <p>밤 열한 시 반, 폐쇄된 옛 음악관 펨브로크 홀. 당신은 지오반니가 남자에게 벽치기당한 채 키스하는 장면을 봐 버렸다.</p>
+        <p>그날부터 왕자님은 <b>비밀 단속</b>을 핑계로 당신 뒤를 졸졸 따라다닌다.</p>
+        <p class="note">협박이나 집착은 없음. 놀리고 도발하면서 당신이 스스로 곁에 남게 만드는 쪽.</p>
+      </div>
+    </section>
+
+    <section class="win" id="gio-cast">
+      <div class="win-bar">cast.zip<span><i>_</i><i>□</i><i>×</i></span></div>
+      <div class="win-body">
+        <ul class="cast">
+          <li><img src="https://raw.githubusercontent.com/voisei/Prince_Giovanni/main/intro/c-brad.webp" alt=""><div><b>브래드 채드윅<small>BRO</small></b><span>라크로스부 주장. 핑크도 디저트도 용납 못 하는 근육 뇌. 지오를 최고의 마초 브로로 믿는다.</span></div></li>
+          <li><img src="https://raw.githubusercontent.com/voisei/Prince_Giovanni/main/intro/c-julian.webp" alt=""><div><b>줄리안<small>SECRET</small></b><span>펜싱부 동기. 그날 벽치기의 장본인. 능글맞게 선을 넘는 비밀 파트너.</span></div></li>
+          <li><img src="https://raw.githubusercontent.com/voisei/Prince_Giovanni/main/intro/c-chloe.webp" alt=""><div><b>클로이 밴더빌트<small>QUEEN</small></b><span>억만장자 가문의 사교계 퀸카. 왕자비 타이틀을 노리고 끊임없이 대시한다.</span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="foot">
+      <div class="oval">Gio</div>
+      <p>이 페이지의 모든 정보는 애시컴 사이드챗 익명 제보를 바탕으로 합니다. 본인은 전부 사실무근이라고 주장합니다!!</p>
+    </div>
+    <div class="badges">
+      <span>NO PINK<br>ZONE</span><span class="b2">100%<br>ALPHA</span><span>KNIT-FREE<br>SINCE '04</span><span class="b2">MADE W/<br>NOTEPAD</span>
+    </div>
+    <div class="tail">
+      <span>visitors<span class="counter"><i>0</i><i>0</i><i>0</i><i>8</i><i>1</i><i>1</i></span></span>
+      <span>best viewed at 800x600 ✦ all rights reserved @2026</span>
+    </div>
+
+  </div>
+</div>
+</div>
+</body>
+</html>
