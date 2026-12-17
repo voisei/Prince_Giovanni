@@ -190,6 +190,7 @@
     background: var(--soft); border: 1px dashed var(--line); border-radius: 10px; font-size: 13px;
   }
   .found svg.lucide { width: 16px; height: 16px; color: var(--green); margin-top: 2px; }
+  .post-img { display: block; width: 100%; height: auto; margin-top: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--soft); }
   .found b { display: block; font-size: 11.5px; color: var(--green); margin-bottom: 1px; }
 
   .votes { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 40px; flex-shrink: 0; }
@@ -1261,7 +1262,7 @@ const LOST = [
     ]
   },
   {
-    id: 'l6', cat: 'lost', ago: 18, up: 318, down: 3,
+    id: 'l6', cat: 'lost', ago: 18, up: 318, down: 3, img: 'airpod.webp',
     author: { anon: '익명', av: 'lifter' },
     title: '[캠퍼스 헬스장 파워랙 옆] 에어팟 한쪽 (테일러 스위프트 재생 중)',
     found: '에어팟 프로 오른쪽 유닛 1개',
@@ -1351,6 +1352,9 @@ function load() {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY));
     if (saved && Array.isArray(saved.posts)) {
       state.posts = saved.posts;
+      // 저장된 기본 글에도 나중에 추가된 이미지를 반영
+      const seedImg = Object.fromEntries(SEED.filter(p => p.img).map(p => [p.id, p.img]));
+      state.posts.forEach(p => { if (seedImg[p.id]) p.img = seedImg[p.id]; });
       state.notis = saved.notis || state.notis;
       state.votes = saved.votes || {};
       state.polls = saved.polls || {};
@@ -1508,6 +1512,7 @@ function postHTML(p) {
       ${p.quote ? `<div class="quote">${starsHTML(p.rating)}<span>${esc(p.quote)}</span></div>` : ''}
       ${p.found ? `<div class="found">${ic('package-open')}<div><b>습득물</b>${esc(p.found)}</div></div>` : ''}
       <p class="body">${esc(p.body)}</p>
+      ${p.img ? `<img class="post-img" src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy">` : ''}
       ${p.poll ? pollHTML(p) : ''}
       <div class="post-foot">
         <span class="chip">${ic(CATS[p.cat]?.icon || 'hash')}${CATS[p.cat]?.label || ''}</span>
