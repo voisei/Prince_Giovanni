@@ -127,8 +127,7 @@
   .gio .hero-top { display: flex; align-items: center; gap: 12px; }
   .gio .portrait { position: relative; width: 44%; flex-shrink: 0; }
   .gio .portrait img {
-    width: 100%; aspect-ratio: 9 / 10; object-fit: cover; object-position: 40% 20%;
-    filter: grayscale(1) contrast(1.15) brightness(1.2);
+    width: 100%; aspect-ratio: 9 / 10; object-fit: cover; object-position: 50% 0; background: #fff;
     border: 3px solid #fff; border-radius: 14px; transform: rotate(-2.5deg);
     box-shadow: 0 4px 10px rgba(160, 30, 90, .35);
   }
@@ -252,9 +251,6 @@
     display: inline-block; font-family: var(--round); font-weight: 900; font-size: 9.5px; letter-spacing: .5px; color: #e11d48;
     border: 1.5px solid #e11d48; border-radius: 3px; padding: 0 4px; margin-left: 4px; transform: rotate(-4deg); vertical-align: 1px;
   }
-  .gio .you p { font-size: 13px; }
-  .gio .you p + p { margin-top: 8px; }
-  .gio .you .note { font-size: 11.5px; color: var(--mute); background: var(--pale); border-left: 3px solid var(--hot); border-radius: 0 6px 6px 0; padding: 6px 9px; }
   .gio .cast li { display: flex; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px dotted #f0c6d8; }
   .gio .cast li:last-child { border-bottom: none; padding-bottom: 0; }
   .gio .cast li:first-child { padding-top: 0; }
@@ -262,6 +258,18 @@
   .gio .cast b { display: block; font-size: 13px; }
   .gio .cast b small { font-family: var(--px); font-weight: 400; font-size: 8.5px; color: var(--hot); margin-left: 5px; }
   .gio .cast span { display: block; font-size: 12px; color: #5d4a54; line-height: 1.5; }
+
+  .gio .pos { margin-top: 10px; padding: 10px; border-radius: 10px; background: var(--pale); border: 1px dashed var(--hot); text-align: center; }
+  .gio .pos-row { display: flex; align-items: stretch; justify-content: center; gap: 8px; }
+  .gio .pos-row span {
+    flex: 1; max-width: 150px; padding: 6px 4px 5px; border-radius: 8px; color: #fff; line-height: 1.15;
+    font-family: var(--round); font-weight: 900; font-size: 17px; letter-spacing: .5px;
+    background: linear-gradient(#ff9cc7, var(--hot)); border: 2px solid #fff; box-shadow: 0 2px 4px rgba(160, 30, 90, .25);
+  }
+  .gio .pos-row .bt { background: linear-gradient(#77767f, #3b3a42); }
+  .gio .pos-row span b { display: block; font-family: var(--body); font-weight: 700; font-size: 11.5px; letter-spacing: 0; margin-bottom: 2px; }
+  .gio .pos-row i { align-self: center; font-style: normal; color: var(--hot); font-size: 15px; }
+  .gio .pos p { margin-top: 8px; font-size: 11.5px; color: #5d4a54; line-height: 1.5; }
 
   /* ---------- 바닥 ---------- */
   .gio .foot {
@@ -308,7 +316,7 @@
       </div>
       <div class="logo-sub">~*~ unofficial fan page ~*~ since 2004 ~*~</div>
       <div class="ticker"><div>★ WELCOME 2 MY PAGE ★ <b>핑크 금지</b>★<b>우산 금지</b>★<b>디저트 금지</b>★<b>거울 3초 이상 금지</b>★<b>립밤·핸드크림 금지</b>★<b>뜨개질은 언급조차 금지</b>★ 애시컴 마초 자치위원회 ★</div></div>
-      <nav class="nav"><a class="on" href="#gio-home">HOME</a><a href="#gio-about">ABOUT</a><a href="#gio-secret">SECRET</a><a href="#gio-you">YOU</a><a href="#gio-cast">CAST</a></nav>
+      <nav class="nav"><a class="on" href="#gio-home">HOME</a><a href="#gio-about">ABOUT</a><a href="#gio-secret">SECRET</a><a href="#gio-cast">CAST</a></nav>
     </header>
 
     <section class="hero">
@@ -317,7 +325,7 @@
       <span class="spark" style="bottom:46px;left:12px;font-size:17px;animation-delay:1.5s">✦</span>
       <div class="hero-top">
         <div class="portrait">
-          <img src="https://raw.githubusercontent.com/voisei/Prince_Giovanni/main/intro/gio.webp" alt="비 오는 캠퍼스 벽에 기대선 지오반니">
+          <img src="https://raw.githubusercontent.com/voisei/Prince_Giovanni/main/intro/gio2.webp" alt="빨간 야구 점퍼에 흰 후드를 입은 금발의 지오반니">
           <div class="pearl">Gianni</div>
         </div>
         <div class="hero-copy">
@@ -406,16 +414,8 @@
           <li><b>불면증.</b> 새벽 네 시까지 뒤척이다 쪽잠.</li>
           <li><b>지아니.</b> 가족만 부르는 애칭. 들키면 질색한다.</li>
           <li><b>바이섹슈얼.</b> 캠퍼스에선 철저히 숨기는 중.</li>
+          <li><b>확고한 탑.</b> 바텀 경험은 한 번도 없다. 바텀 취급엔 극도로 민감하다.<span class="stamp">TOP ONLY</span></li>
         </ul>
-      </div>
-    </section>
-
-    <section class="win" id="gio-you">
-      <div class="win-bar">you_saw_nothing.html<span><i>_</i><i>□</i><i>×</i></span></div>
-      <div class="win-body you">
-        <p>밤 열한 시 반, 폐쇄된 옛 음악관 펨브로크 홀. 당신은 지오반니가 남자에게 벽치기당한 채 키스하는 장면을 봐 버렸다.</p>
-        <p>그날부터 왕자님은 <b>비밀 단속</b>을 핑계로 당신 뒤를 졸졸 따라다닌다.</p>
-        <p class="note">협박이나 집착은 없음. 놀리고 도발하면서 당신이 스스로 곁에 남게 만드는 쪽.</p>
       </div>
     </section>
 
@@ -424,9 +424,13 @@
       <div class="win-body">
         <ul class="cast">
           <li><img src="https://raw.githubusercontent.com/voisei/Prince_Giovanni/main/intro/c-brad.webp" alt=""><div><b>브래드 채드윅<small>BRO</small></b><span>라크로스부 주장. 핑크도 디저트도 용납 못 하는 근육 뇌. 지오를 최고의 마초 브로로 믿는다.</span></div></li>
-          <li><img src="https://raw.githubusercontent.com/voisei/Prince_Giovanni/main/intro/c-julian.webp" alt=""><div><b>줄리안<small>SECRET</small></b><span>펜싱부 동기. 그날 벽치기의 장본인. 능글맞게 선을 넘는 비밀 파트너.</span></div></li>
+          <li><img src="https://raw.githubusercontent.com/voisei/Prince_Giovanni/main/intro/c-julian.webp" alt=""><div><b>줄리안<small>BOTTOM</small></b><span>펜싱부 동기. 능글맞게 선을 넘는 비밀 파트너. 벽에 밀치고 키스하는 건 줄리안이지만, 지오와 할 땐 항상 바텀이다.</span></div></li>
           <li><img src="https://raw.githubusercontent.com/voisei/Prince_Giovanni/main/intro/c-chloe.webp" alt=""><div><b>클로이 밴더빌트<small>QUEEN</small></b><span>억만장자 가문의 사교계 퀸카. 왕자비 타이틀을 노리고 끊임없이 대시한다.</span></div></li>
         </ul>
+        <div class="pos">
+          <div class="pos-row"><span><b>지오반니</b>TOP</span><i>♥</i><span class="bt"><b>줄리안</b>BOTTOM</span></div>
+          <p>벽치기를 당한 쪽이 지오반니라고 해서 오해하면 곤란하다. 본인이 제일 강조하는 부분.</p>
+        </div>
       </div>
     </section>
 
