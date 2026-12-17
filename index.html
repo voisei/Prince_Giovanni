@@ -244,6 +244,15 @@
     display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
   .cform button svg.lucide { width: 17px; height: 17px; }
+  /* 페이지 넘김 */
+  .pager { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 4px 16px 8px; flex-wrap: wrap; }
+  .pager button {
+    min-width: 36px; height: 36px; padding: 0 8px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--card); border: 1px solid var(--line); font-size: 13.5px; font-weight: 500; color: var(--text);
+  }
+  .pager button[aria-current="page"] { background: var(--navy); border-color: var(--navy); color: var(--bg); font-weight: 700; }
+  .pager button[disabled] { opacity: .35; cursor: default; }
+  .pager .info { width: 100%; text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
   .empty { text-align: center; color: var(--muted); padding: 40px 16px; font-size: 14px; }
   .empty svg.lucide { width: 32px; height: 32px; margin-bottom: 8px; opacity: .6; }
 
@@ -457,6 +466,7 @@
     </div>
 
     <main class="feed" id="feed" aria-live="polite"></main>
+    <nav class="pager" id="pager" aria-label="페이지"></nav>
   </section>
 
   <!-- ===== 게시판 ===== -->
@@ -1330,9 +1340,10 @@ const AUTO_REPLIES = [
 
 const STORE_KEY = 'ashcombe-sidechat-v17';
 const PREVIEW = 2;
+const PAGE_SIZE = 10;
 let state = {
   posts: structuredClone(SEED), notis: structuredClone(SEED_NOTIS), votes: {}, polls: {},
-  lantern: false, muted: false, cat: 'all', q: '', open: {}, view: 'home'
+  lantern: false, muted: false, cat: 'all', q: '', open: {}, view: 'home', page: 1, feedKey: 'all|'
 };
 
 function load() {
@@ -1522,14 +1533,42 @@ function matches(p, q) {
   return [p.title, p.body, ...p.comments.map(c => c.text)].join(' ').toLowerCase().includes(q.toLowerCase());
 }
 
-function renderFeed() {
-  const list = state.posts
+function feedList() {
+  return state.posts
     .filter(p => (state.cat === 'all' || p.cat === state.cat) && matches(p, state.q))
     .sort((a, b) => ageOf(a) - ageOf(b));
+}
+
+function renderFeed() {
+  const list = feedList();
+  // 카테고리나 검색어가 바뀌면 1페이지로
+  const key = state.cat + '|' + state.q;
+  if (key !== state.feedKey) { state.feedKey = key; state.page = 1; }
+  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  state.page = Math.min(Math.max(1, state.page), pages);
+  const start = (state.page - 1) * PAGE_SIZE;
   document.getElementById('feed').innerHTML = list.length
-    ? list.map(postHTML).join('')
+    ? list.slice(start, start + PAGE_SIZE).map(postHTML).join('')
     : `<div class="empty">${ic('search-x')}<br>해당하는 가십이 없습니다.<br>상남자들이 아직 아무 말도 안 했나 봅니다.</div>`;
+  renderPager(pages, list.length);
   state.posts.forEach(p => p.comments.forEach(c => delete c._new));
+}
+
+function renderPager(pages, total) {
+  const el = document.getElementById('pager');
+  if (pages <= 1) { el.innerHTML = ''; el.hidden = true; return; }
+  el.hidden = false;
+  const cur = state.page;
+  // 현재 페이지 주변 최대 5개 번호만 표시
+  let from = Math.max(1, cur - 2), to = Math.min(pages, from + 4);
+  from = Math.max(1, to - 4);
+  const nums = [];
+  for (let i = from; i <= to; i++) nums.push(i);
+  el.innerHTML =
+    `<button data-page="${cur - 1}" ${cur === 1 ? 'disabled' : ''} aria-label="이전 페이지">${ic('chevron-left')}</button>` +
+    nums.map(i => `<button data-page="${i}" ${i === cur ? 'aria-current="page"' : ''}>${i}</button>`).join('') +
+    `<button data-page="${cur + 1}" ${cur === pages ? 'disabled' : ''} aria-label="다음 페이지">${ic('chevron-right')}</button>` +
+    `<div class="info">${cur} / ${pages} 페이지 · 전체 ${total}개</div>`;
 }
 
 function upcomingEvents(n) {
@@ -1645,6 +1684,10 @@ function openPost(id) {
   state.q = '';
   document.getElementById('search').value = '';
   state.open[id] = true;
+  // 해당 글이 있는 페이지로 이동
+  state.feedKey = 'all|';
+  const idx = feedList().findIndex(p => p.id === id);
+  state.page = idx < 0 ? 1 : Math.floor(idx / PAGE_SIZE) + 1;
   renderTabs();
   go('home');
   requestAnimationFrame(() => {
@@ -1686,6 +1729,14 @@ document.getElementById('tabs').addEventListener('click', e => {
   if (!b) return;
   state.cat = b.dataset.cat;
   renderTabs(); render();
+});
+
+document.getElementById('pager').addEventListener('click', e => {
+  const b = e.target.closest('button[data-page]');
+  if (!b || b.disabled) return;
+  state.page = Number(b.dataset.page);
+  render();
+  document.getElementById('tabs').scrollIntoView({ behavior: 'smooth' });
 });
 
 const feed = document.getElementById('feed');
@@ -1744,6 +1795,7 @@ document.getElementById('tabbar').addEventListener('click', e => {
   if (b.dataset.view === 'home') {
     state.cat = 'all';
     state.q = '';
+    state.page = 1;
     document.getElementById('search').value = '';
     renderTabs();
   }
@@ -1824,6 +1876,7 @@ document.getElementById('writeForm').addEventListener('submit', e => {
   };
   state.posts.unshift(post);
   state.cat = 'all';
+  state.page = 1;
   e.target.reset();
   modal.close();
   sfx.send();
