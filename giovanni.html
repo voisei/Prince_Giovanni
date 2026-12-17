@@ -179,14 +179,6 @@
 
   /* ---------- 소개 + 프로필 ---------- */
   .gio .duo { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .gio .pinkbox {
-    flex: 1 1 170px; position: relative; border-radius: 14px; padding: 14px 13px; color: #fff;
-    background: linear-gradient(170deg, #ff7fb5, #ff5fa6); border: 3px solid #fff; outline: 1px solid #e3b4c9;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
-  }
-  .gio .pinkbox strong { display: block; font-size: 16px; font-weight: 800; line-height: 1.4; }
-  .gio .pinkbox p { margin-top: 8px; font-size: 12.5px; }
-  .gio .pinkbox .heart { position: absolute; right: 10px; bottom: 6px; font-size: 22px; filter: drop-shadow(0 2px 2px rgba(160,30,90,.4)); }
   .gio .card {
     flex: 1.5 1 230px; background: #fff; border: 1px solid #e3b4c9; border-radius: 14px; padding: 12px 13px;
     box-shadow: 0 2px 6px rgba(160, 30, 90, .1);
@@ -198,27 +190,6 @@
   .gio dl div:last-child { border-bottom: none; }
   .gio dt { width: 38px; flex-shrink: 0; font-weight: 700; color: var(--deep); }
   .gio dd { flex: 1; min-width: 0; }
-
-  /* ---------- 체크 줄 ---------- */
-  .gio .checks {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px 6px; margin-top: 8px; padding: 10px;
-    background: #fff; border: 1px solid #dcdbe2; border-radius: 12px;
-  }
-  .gio .chk { display: flex; gap: 7px; align-items: flex-start; font-size: 11px; line-height: 1.35; color: var(--mute); }
-  .gio .chk i {
-    width: 17px; height: 17px; flex-shrink: 0; border: 2px solid var(--hot); border-radius: 4px; background: var(--pale);
-    color: var(--deep); font-style: normal; font-weight: 700; font-size: 12px; line-height: 13px; text-align: center;
-  }
-  .gio .chk b { display: block; font-size: 12px; color: var(--ink); }
-  .gio .speaks {
-    grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
-    border-top: 1px dotted #dcdbe2; padding-top: 8px;
-  }
-  .gio .speaks span { font-family: var(--px); font-size: 9px; color: var(--deep); margin-right: 2px; }
-  .gio .speaks b {
-    min-width: 28px; padding: 5px 4px; text-align: center; border-radius: 6px; font-family: var(--round); font-weight: 900; font-size: 11px; color: #fff;
-    background: linear-gradient(#55545e, #2c2b31); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 1px 2px rgba(0,0,0,.25);
-  }
 
   /* ---------- 작은 창들 ---------- */
   .gio .win { margin-top: 10px; border: 1px solid #e08fb5; border-radius: 10px; background: #fff; overflow: hidden; box-shadow: 0 2px 6px rgba(160, 30, 90, .1); }
@@ -352,11 +323,6 @@
     </section>
 
     <div class="duo" id="gio-about">
-      <div class="pinkbox">
-        <strong>핑크만 입어도<br>낙인이 찍히는 캠퍼스.</strong>
-        <p>예쁘장한 얼굴이 콤플렉스인 왕자님은 오늘도 칼같이 다린 셔츠를 일부러 구겨 입고 등교한다.</p>
-        <span class="heart">💗</span>
-      </div>
       <div class="card">
         <h2>GIO FILE</h2>
         <div class="sub">member card 01/</div>
@@ -371,14 +337,6 @@
           <div><dt>MBTI</dt><dd>ESTP</dd></div>
         </dl>
       </div>
-    </div>
-
-    <div class="checks">
-      <div class="chk"><i>✓</i><div><b>캠퍼스 로맨스</b>미국 초명문 애시컴</div></div>
-      <div class="chk"><i>✓</i><div><b>혐관 로코</b>티격태격 기싸움</div></div>
-      <div class="chk"><i>✓</i><div><b>블랙코미디</b>극단적 마초 규칙</div></div>
-      <div class="chk"><i>✓</i><div><b>성인물</b>19세 이상</div></div>
-      <div class="speaks"><span>SPEAKS:</span><b>FR</b><b>IT</b><b>EN</b><b>ES</b></div>
     </div>
 
     <section class="win">
